@@ -17,9 +17,8 @@
 - 추가로 읽어야 할 논문, 코드, 공식 문서는 무엇인가?
 - 이 기술이 AI 인프라·추론 시스템 업무와 어떤 관련이 있는가?
 
-프로젝트 가칭은 `tech-radar-agent`로 한다. 현재 `rust-ai-system-lab`은 Rust·CUDA·컴퓨터
-구조를 학습하는 저장소로 유지하고, 실제 구현은 별도 저장소로 분리한다. 이 문서는
-분리 전 설계 검토용 문서다.
+프로젝트 이름은 `tech-radar-agent`로 한다. `rust-ai-system-lab` 안에서 Vector Search
+Engine과 함께 관리하며, 기본 Rust와 검색 수학 단계가 완료된 뒤 구현을 시작한다.
 
 ## 2. 제품 정의
 
