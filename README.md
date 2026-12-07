@@ -121,25 +121,19 @@ Rust 변수, 함수, Vec, slice
 → 원출처와 근거를 포함한 답변 생성
 ```
 
-## 예정 디렉터리 구조
-
-코드를 작성하기 전까지 프로젝트 디렉터리를 미리 만들지 않는다. 각 프로젝트를 시작할
-때 Cargo로 생성한다.
+## 저장소 구조
 
 ```text
 rust-ai-system-lab/
 ├── AGENTS.md
 ├── README.md
 ├── docs/
-│   ├── cuda-rust/
+│   ├── vector-search-engine/
 │   └── tech-radar-agent/
 ├── exercises/
-├── vector-search-engine/     # 첫 번째 구현 프로젝트
-└── tech-radar-agent/         # 두 번째 구현 프로젝트
+├── vector-search-engine/     # 현재 진행 중
+└── tech-radar-agent/         # 로드맵만 작성, 코드는 시작 전
 ```
-
-`docs/cuda-rust` 문서는 Vector Search Engine의 CPU·GPU 구현 계획이 구체화되면
-`docs/vector-search-engine`으로 개편한다.
 
 ## 학습 및 구현 원칙
 
@@ -164,7 +158,7 @@ rust-ai-system-lab/
 
 ## 현재 우선순위
 
-첫 구현은 `vector-search-engine`이다.
+현재 `vector-search-engine`의 1단계를 진행한다.
 
 ```text
 첫 과제: 두 Vec<f32>의 dot product 계산
@@ -174,12 +168,18 @@ rust-ai-system-lab/
 dot product를 직접 구현하고 설명할 수 있게 된 뒤 cosine similarity로 확장한다.
 `tech-radar-agent` 구현은 기본 Rust 문법과 오류 처리에 익숙해진 뒤 시작한다.
 
+- [Vector Search Engine 로드맵](docs/vector-search-engine/roadmap.md)
+- [Vector Search Engine 진행 기록](docs/vector-search-engine/progress.md)
+
 ## 문서
 
 - [전체 문서 안내](docs/README.md)
-- [CUDA Rust 학습 계획](docs/cuda-rust/learning-plan.md)
-- [학습 환경 확인표](docs/cuda-rust/environment.md)
-- [CUDA Rust 도구 선택](docs/cuda-rust/tool-selection.md)
-- [학습 진행 기록](docs/cuda-rust/progress.md)
+- [Vector Search Engine 설계](docs/vector-search-engine/design.md)
+- [Vector Search Engine 로드맵](docs/vector-search-engine/roadmap.md)
+- [Vector Search Engine 진행 기록](docs/vector-search-engine/progress.md)
+- [학습 환경 확인표](docs/vector-search-engine/environment.md)
+- [CUDA Rust 도구 선택](docs/vector-search-engine/cuda-tooling.md)
 - [기술 뉴스 리서치 에이전트 설계안](docs/tech-radar-agent/design.md)
+- [기술 뉴스 리서치 에이전트 로드맵](docs/tech-radar-agent/roadmap.md)
+- [기술 뉴스 리서치 에이전트 진행 기록](docs/tech-radar-agent/progress.md)
 - [실습 운영 원칙](exercises/README.md)

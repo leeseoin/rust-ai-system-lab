@@ -27,14 +27,46 @@
 ## Repository layout
 
 - 루트 `README.md`: 두 프로젝트의 목적, 연결 구조와 현재 우선순위
-- `docs/cuda-rust/`: CPU/GPU 및 CUDA 학습 자료. 추후 vector search 중심으로 개편
+- `docs/vector-search-engine/`: Vector Search Engine 설계, 로드맵, 진행 기록과 CUDA 자료
 - `docs/tech-radar-agent/`: agent 요구사항과 설계 문서
 - `exercises/`: 작고 폐기 가능한 개념 실습
-- `vector-search-engine/`: 실제 벡터 검색 프로젝트. 사용자가 시작하기 전에는 생성 금지
+- `vector-search-engine/`: 현재 진행 중인 실제 벡터 검색 프로젝트
 - `tech-radar-agent/`: 실제 agent 프로젝트. 사용자가 시작하기 전에는 생성 금지
 
 새 문서를 만들 때는 해당 주제의 하위 디렉터리에 둔다. 서로 다른 프로젝트의 문서를
 같은 디렉터리에 섞지 않는다.
+
+## Work routing
+
+작업 또는 학습 안내를 시작하기 전에 다음 순서로 현재 상태를 확인한다.
+
+1. 루트 `README.md`에서 현재 진행 중인 프로젝트를 확인한다.
+2. 해당 프로젝트의 `design.md`에서 목적과 범위를 확인한다.
+3. `roadmap.md`에서 첫 번째 미완료 체크박스를 찾는다.
+4. `progress.md`에서 최근 결과, 오류와 다음 작업을 확인한다.
+5. 실제 코드 상태가 문서와 일치하는지 읽기 전용으로 확인한다.
+6. 첫 번째 미완료 작업 하나만 안내하거나, 사용자가 명시적으로 요청한 범위만 구현한다.
+7. 실행 또는 테스트로 검증된 뒤에만 roadmap 항목을 완료 처리한다.
+8. 완료한 결과와 다음 한 가지 작업을 progress에 기록한다.
+
+문서와 코드가 다르면 코드와 실제 실행 결과를 우선하고, 문서 차이를 사용자에게
+알린 뒤 정리한다. 같은 체크리스트를 README나 여러 문서에 복사하지 않는다.
+
+## Project documentation
+
+### Vector Search Engine
+
+- Design: `docs/vector-search-engine/design.md`
+- Roadmap: `docs/vector-search-engine/roadmap.md`
+- Progress: `docs/vector-search-engine/progress.md`
+- CUDA environment: `docs/vector-search-engine/environment.md`
+- CUDA tooling: `docs/vector-search-engine/cuda-tooling.md`
+
+### Tech Radar Agent
+
+- Design: `docs/tech-radar-agent/design.md`
+- Roadmap: `docs/tech-radar-agent/roadmap.md`
+- Progress: `docs/tech-radar-agent/progress.md`
 
 ## Rust workflow
 

@@ -1,18 +1,8 @@
 # 실습 디렉터리
 
-계획 검토가 끝난 뒤 단계별 Cargo 프로젝트를 이곳에 만든다. 아직 생성하지 않는다.
-
-```text
-exercises/
-├── 01-cpu-vector-add/
-├── 02-cpu-benchmark/
-├── 03-gpu-example/
-├── 04-rust-gpu-vector-add/
-├── 05-memory-access/
-├── 06-tile-comparison/
-├── 07-profiling/
-└── 08-fused-affine-relu/
-```
+주요 기능은 루트의 `vector-search-engine`과 `tech-radar-agent`에서 구현한다. 이
+디렉터리는 본 프로젝트에 넣기 전 개념 하나를 빠르게 확인하는 작고 폐기 가능한
+실험에만 사용한다.
 
 ## 실습 원칙
 
