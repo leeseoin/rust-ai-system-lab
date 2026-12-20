@@ -1,72 +1,21 @@
-# Vector Search Engine Roadmap
+# 벡터 검색 로드맵
 
-이 파일은 다음 작업을 결정하는 기준이다. 실제 코드와 실행 결과가 확인된 뒤에만
-체크박스를 완료한다.
+## 보류 · 기사 세 개 중 한 개 찾기
 
-## 1단계: Rust 기초와 검색 수학
+현재 우선순위는 [LLM 가속기 연구](../llm-accelerator/roadmap.md)다. 이 실습을 재개할 때는 2회차의 남은 두 기사부터 이어 간다.
 
-- [x] Cargo binary 프로젝트 생성
-- [x] 기본 `Hello, world!` 실행
-- [x] `Vec<f32>` 두 개 선언 및 출력
-- [ ] `dot_product(a: &[f32], b: &[f32]) -> f32` 구현
-- [ ] dot product 정상 입력 단위 테스트
-- [ ] 길이가 다른 입력 처리
-- [ ] vector norm 구현 및 테스트
-- [ ] cosine similarity 구현 및 테스트
-- [ ] 0 벡터 처리
-- [ ] `cargo fmt`, `cargo clippy`, `cargo test` 통과
+준비 완료: Cargo 프로젝트를 만들고 두 벡터를 출력했다. [실행 기록](study-progress.md)
 
-## 2단계: 실제 벡터 검색
+각 줄이 한 회차다. 최대 세 번의 실습으로 첫 데모를 끝낸다.
 
-- [ ] 문서 ID와 벡터를 담는 구조체 정의
-- [ ] 질문 벡터와 모든 문서 벡터의 유사도 계산
-- [ ] 점수 내림차순 정렬
-- [ ] Top-K 결과 반환
-- [ ] 동점과 `K > 문서 수` 처리
-- [ ] 테스트 데이터 1,000개 검색
-- [ ] library와 binary 모듈 분리
-- [ ] 파일 입력으로 테스트 벡터 불러오기
+- [x] **1회 · 점수 하나 출력.** 기존 두 벡터를 내적 함수에 넘긴다. `cargo run`에서 `1×10 + 2×20 + 3×30 = 140`의 결과를 확인한다.
+- [ ] **2회 · 기사 세 개 비교.** 질문 `[1, 0, 0]`과 예시 기사 ‘Apple 로봇 연구’ `[1, 0, 0]`, ‘Rust 웹 서버’ `[0, 1, 0]`, ‘CUDA 성능 최적화’ `[0, 0, 1]`의 점수를 계산한다. 제목 옆에 각각 1, 0, 0이 출력되면 된다.
+- [ ] **3회 · 최고점 기사 선택.** `cargo run`에서 ‘휴머노이드 로봇’의 검색 결과로 ‘Apple 로봇 연구’가 출력된다. 질문을 GPU 벡터로 바꿨을 때 ‘CUDA 성능 최적화’가 선택되는 테스트 한 개를 `cargo test`로 통과시킨다.
 
-## 3단계: 성능 측정
+## 검색 데모 이후의 선택 과제
 
-- [ ] benchmark 조건과 출력 형식 정의
-- [ ] 벡터 1,000개 측정
-- [ ] 벡터 100,000개 측정
-- [ ] 벡터 1,000,000개 측정
-- [ ] Debug와 Release 결과 비교
-- [ ] warm-up 후 반복 측정 및 중앙값 기록
-- [ ] 벡터 차원에 따른 성능 비교
-- [ ] 메모리 배치와 cache 영향 정리
+3회차가 통과되면 검색 데모는 완료다. 실제 기사로 확장할 때는 [에이전트의 URL → Markdown 과제](../tech-radar-agent/roadmap.md)를 참고한다.
 
-## 4단계: CPU 병렬화와 SIMD
+## LATER · 실제 데이터로 검색하고 측정하기
 
-- [ ] 단일 스레드 CPU 기준 결과 고정
-- [ ] Rayon 멀티스레드 구현
-- [ ] 단일 CPU와 Rayon 결과 비교
-- [ ] 단일 CPU와 Rayon 성능 비교
-- [ ] SIMD 구현
-- [ ] SIMD 결과 정확성 비교
-- [ ] SIMD 성능 비교
-
-## 5단계: CUDA GPU
-
-- [ ] GPU, Driver, CUDA Toolkit과 Compute Capability 기록
-- [ ] 공식 `cuda-oxide` 예제 실행
-- [ ] Rust GPU dot product 구현
-- [ ] Rust GPU cosine similarity 구현
-- [ ] 임의 길이 입력과 bounds check 검증
-- [ ] CPU와 GPU 결과의 허용 오차 검증
-- [ ] Host-to-Device 시간 측정
-- [ ] kernel 시간 측정
-- [ ] Device-to-Host 시간 측정
-- [ ] end-to-end 시간 측정
-- [ ] 입력 크기별 CPU/GPU 교차점 기록
-
-## 6단계: Tech Radar Agent 연결
-
-- [ ] 기사 embedding 입력 형식 정의
-- [ ] embedding과 문서 metadata 연결
-- [ ] 질문 embedding으로 Top-K 검색
-- [ ] 검색 결과를 Agent에 반환하는 API 정의
-- [ ] end-to-end 통합 테스트
-- [ ] 재현 가능한 실행 방법 문서화
+수집한 기사와 질문의 임베딩으로 검색해 본다. 필요해지면 코사인 유사도와 Top-K를 추가한다. 검색이 느려질 때 입력 크기별 Release 실행 시간을 측정하고 병목에 맞춰 Rayon, SIMD 또는 CUDA 실험 하나를 고른다.

@@ -1,7 +1,15 @@
-fn main() {
-    let a: Vec<f32> = vec![1.0, 2.0, 3.0];
-    let b: Vec<f32> = vec![10.0, 20.0, 30.0];
+fn dot_product(a: &[f32], b: &[f32]) -> f32 {
+    a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+    
+}
 
-    println!("a = {a:?}");
-    println!("b = {b:?}");
+fn main() {
+    let query: Vec<f32> = vec![1.0, 0.0, 0.0];
+    let apple: Vec<f32> = vec![1.0, 0.0, 0.0];
+    let rust: Vec<f32> = vec![0.0, 1.0, 0.0];
+    let cuda: Vec<f32> = vec![0.0, 0.0, 1.0];
+
+
+    let apple_score = dot_product(&query, &apple);
+    println!("Apple 로봇 연구 = {apple_score}")
 }

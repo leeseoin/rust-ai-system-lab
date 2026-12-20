@@ -2,9 +2,8 @@
 
 ## 현재 상태
 
-- 상태: 시작 전
-- 선행 조건: Vector Search Engine의 Rust 기초와 검색 수학 완료
-- 첫 작업: Cargo binary 프로젝트 생성
+설계 문서를 보존하고 구현은 보류했다. 지금은 [LLM 가속기 연구](../llm-accelerator/roadmap.md)를 먼저 진행한다.
+에이전트를 시작할 때 첫 결과물은 기사 URL 한 건에서 만든 Markdown 파일이다.
 
 상세 체크리스트는 [roadmap.md](roadmap.md)를 기준으로 한다.
 

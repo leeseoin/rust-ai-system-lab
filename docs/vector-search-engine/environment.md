@@ -1,4 +1,6 @@
-# 학습 환경 확인표
+# 벡터 연산용 CUDA 학습 환경 확인표
+
+벡터 검색 프로젝트를 재개할 때 참고하는 자료다. Qwen3-8B 추론 실험에는 [LLM 가속기 실행 환경](../llm-accelerator/environment.md)을 사용한다.
 
 ## 확정된 환경
 
@@ -30,7 +32,7 @@ Compute Capability는 배포 후 확인한다. 이름만 보고 아키텍처를 
 
 ## Pod 배포 후 수집할 정보
 
-아직 설치하지 않는다. 환경 구축 단계에서 아래 결과를 `progress.md`에 기록한다.
+아직 설치하지 않는다. 환경 구축 단계에서 아래 결과를 [학습 기록](study-progress.md)에 남긴다.
 
 ```bash
 nvidia-smi

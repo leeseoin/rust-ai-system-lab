@@ -1,8 +1,8 @@
 # 실습 디렉터리
 
-주요 기능은 루트의 `vector-search-engine`과 `tech-radar-agent`에서 구현한다. 이
-디렉터리는 본 프로젝트에 넣기 전 개념 하나를 빠르게 확인하는 작고 폐기 가능한
-실험에만 사용한다.
+이 디렉터리는 개념 하나를 확인하고 버릴 수 있는 작은 실습에 사용한다.
+[가속기 연구](../docs/llm-accelerator/roadmap.md)의 메모리 계산기는 사용자가 직접 만드는
+`llm-accelerator/` 프로젝트에서 구현하고, 실험 결과는 [실험 기록](../docs/llm-accelerator/experiments/README.md)에 남긴다.
 
 ## 실습 원칙
 

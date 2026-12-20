@@ -2,14 +2,12 @@
 
 ## Repository purpose
 
-이 저장소는 사용자가 Rust, CPU/GPU 병렬 처리, CUDA와 AI agent 시스템을 직접 배우는
-학습 저장소다. 주요 프로젝트는 다음 두 개다.
+이 저장소의 최우선 과제는 Rust 기반 LLM 추론 가속 연구다. 사용자가 직접
+프로그램을 작성하고 실험 결과를 근거로 구현과 성능을 설명할 수 있도록 돕는다.
 
-- `vector-search-engine`: CPU 기준 구현에서 시작해 멀티스레드, SIMD, CUDA로 확장한다.
-- `tech-radar-agent`: 기술 기사를 수집하고 원출처를 검증하는 Rust 애플리케이션이다.
-
-에이전트의 목표는 단순히 결과물을 대신 만드는 것이 아니라, 사용자가 코드를 직접
-작성하고 각 선택을 설명할 수 있도록 돕는 것이다.
+- `llm-accelerator`에서 모델 메모리 계산, 단일 GPU 추론 측정, 병목 분석과 가속 실험을 진행한다.
+- `vector-search-engine`의 내적 실습과 `tech-radar-agent`의 기술 기사 조사 설계는 보존한다.
+  사용자가 해당 주제를 다시 선택할 때 이어서 진행한다.
 
 ## Default teaching mode
 
@@ -26,11 +24,13 @@
 
 ## Repository layout
 
-- 루트 `README.md`: 두 프로젝트의 목적, 연결 구조와 현재 우선순위
+- 루트 `README.md`에서 현재 우선순위와 문서 진입점을 관리한다.
+- `docs/llm-accelerator/`에 설계, 로드맵, 학습 기록, 환경, 연구 자료와 실험 기록을 둔다.
+- 루트 `llm-accelerator/`는 사용자가 직접 생성할 Rust 프로젝트다. 명시적인 요청 없이 생성하지 않는다.
 - `docs/vector-search-engine/`: Vector Search Engine 설계, 로드맵, 진행 기록과 CUDA 자료
 - `docs/tech-radar-agent/`: agent 요구사항과 설계 문서
 - `exercises/`: 작고 폐기 가능한 개념 실습
-- `vector-search-engine/`: 현재 진행 중인 실제 벡터 검색 프로젝트
+- `vector-search-engine/`은 보류 중인 벡터 검색 프로젝트다.
 - `tech-radar-agent/`: 실제 agent 프로젝트. 사용자가 시작하기 전에는 생성 금지
 
 새 문서를 만들 때는 해당 주제의 하위 디렉터리에 둔다. 서로 다른 프로젝트의 문서를
@@ -40,25 +40,34 @@
 
 작업 또는 학습 안내를 시작하기 전에 다음 순서로 현재 상태를 확인한다.
 
-1. 루트 `README.md`에서 현재 진행 중인 프로젝트를 확인한다.
+1. 루트 `README.md`에서 현재 진행 중인 프로젝트를 확인한다. 별도 요청이 없으면 LLM Accelerator부터 본다.
 2. 해당 프로젝트의 `design.md`에서 목적과 범위를 확인한다.
-3. `roadmap.md`에서 첫 번째 미완료 체크박스를 찾는다.
-4. `progress.md`에서 최근 결과, 오류와 다음 작업을 확인한다.
-5. 실제 코드 상태가 문서와 일치하는지 읽기 전용으로 확인한다.
+3. `roadmap.md`의 NOW에서 첫 미완료 회차와 완료 조건을 확인한다. 현재 단계가 검증되면 같은 로드맵의 다음 단계로 이동한다. 보류한 프로젝트를 재개할 때는 해당 로드맵의 첫 미완료 항목을 확인한다.
+4. 아래 Project documentation에 지정된 해당 프로젝트의 진행 기록에서 최근 결과, 오류와 다음 작업을 확인한다.
+5. 실제 코드 상태가 문서와 일치하는지 읽기 전용으로 확인한다. 가속기 실습을 시작할 때 프로젝트가 아직 없으면 실행 환경 문서의 첫 실습부터 안내한다.
 6. 첫 번째 미완료 작업 하나만 안내하거나, 사용자가 명시적으로 요청한 범위만 구현한다.
 7. 실행 또는 테스트로 검증된 뒤에만 roadmap 항목을 완료 처리한다.
-8. 완료한 결과와 다음 한 가지 작업을 progress에 기록한다.
+8. 완료한 결과, 사용자가 궁금해한 점과 설명, 다음 한 가지 작업을 해당 프로젝트의 진행 기록에 남긴다.
 
 문서와 코드가 다르면 코드와 실제 실행 결과를 우선하고, 문서 차이를 사용자에게
 알린 뒤 정리한다. 같은 체크리스트를 README나 여러 문서에 복사하지 않는다.
 
 ## Project documentation
 
+### LLM Accelerator
+
+- [설계](docs/llm-accelerator/design.md)
+- [로드맵](docs/llm-accelerator/roadmap.md)
+- [학습 기록](docs/llm-accelerator/study-progress.md)
+- [실행 환경](docs/llm-accelerator/environment.md)
+- [연구 노트](docs/llm-accelerator/research/README.md)
+- [실험 기록](docs/llm-accelerator/experiments/README.md)
+
 ### Vector Search Engine
 
 - Design: `docs/vector-search-engine/design.md`
 - Roadmap: `docs/vector-search-engine/roadmap.md`
-- Progress: `docs/vector-search-engine/progress.md`
+- Progress: `docs/vector-search-engine/study-progress.md`
 - CUDA environment: `docs/vector-search-engine/environment.md`
 - CUDA tooling: `docs/vector-search-engine/cuda-tooling.md`
 
@@ -91,10 +100,19 @@ cargo bench
 - panic이 의도된 학습 예제가 아니면 오류를 무시하거나 `unwrap()`으로 덮지 않는다.
 - 최적화 전에 읽기 쉬운 기준 구현과 correctness test를 먼저 작성한다.
 
+## LLM Accelerator rules
+
+- 맥에서 Rust 표준 라이브러리로 가중치와 KV 캐시 용량을 계산하는 실습부터 시작한다.
+- 모델 리비전과 GPU, 엔진, 정밀도는 가속기 환경 문서를 기준으로 삼고 실측 환경이 다르면 차이를 기록한다.
+- 출처에서 확인한 사양, 이론 계산, 실측 결과, 검증 전 가설을 구분한다. 예상값으로 실험을 완료 처리하지 않는다.
+- 입력 길이 외의 조건을 통제해 기준 성능을 얻고 병목 후보 하나를 검증한 뒤 가속 모듈을 정한다.
+- 같은 입력에서 정확성을 먼저 확인한다. 서버 내부 지표와 클라이언트 지연, GPU 예약량과 실제 KV 사용량을 구분한다.
+- 모델 가중치, 비밀정보, 회사 자료는 저장소에 두지 않는다. GPU 임대와 원격 실험은 사용자가 요청한 범위에서만 수행한다.
+
 ## Vector Search Engine rules
 
 - 첫 기준 구현은 단일 스레드 CPU와 `Vec<f32>` 또는 slice를 사용한다.
-- dot product, norm, cosine similarity, Top-K 순서로 확장한다.
+- 재개 시 첫 검색 데모는 내적으로 세 기사 중 하나를 선택한다. 추가 수학과 최적화는 필요할 때 선택한다.
 - backend별 결과는 CPU 기준 구현과 허용 오차 안에서 비교한다.
 - benchmark에는 입력 차원, 벡터 개수, 반복 횟수와 build mode를 기록한다.
 - GPU 측정은 Host-to-Device, kernel, Device-to-Host와 end-to-end 시간을 구분한다.
