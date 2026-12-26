@@ -1,6 +1,6 @@
 # 실행 환경과 버전 관리
 
-**상태 · 계획 수립, GPU 실행 전**
+**계획 수립 단계 (GPU 실행 전)**
 
 첫 5회는 맥에서 Rust로 숫자를 계산한다. A100은 [로드맵](roadmap.md)의 6회차부터 필요하다.
 
@@ -33,7 +33,7 @@ cargo run --manifest-path llm-accelerator/Cargo.toml
 | 인프라 | Elice 또는 RunPod 중 한 곳의 Linux 인스턴스 | 제공자, 인스턴스 종류, 단가와 사용 시간 |
 | GPU | NVIDIA A100 80GB 한 장 | 정확한 모델명, PCIe 또는 SXM, 노출 메모리와 장치 수, MIG 분할 여부 |
 | 소프트웨어 | vLLM 0.35.0, CUDA 13.0 기준 | 이미지 태그와 가능하면 digest, 드라이버, PyTorch와 CUDA 런타임, vLLM 버전 |
-| 모델 | `Qwen/Qwen3-8B` · `Qwen3ForCausalLM` | 아래 모델과 토크나이저의 리비전 |
+| 모델 | `Qwen/Qwen3-8B` (모델 클래스 `Qwen3ForCausalLM`) | 아래 모델과 토크나이저의 리비전 |
 | 정밀도 | BF16 가중치, 양자화 없음, KV 캐시 자료형 `auto` | 실제 KV 자료형이 BF16인지와 선택된 Attention 백엔드 |
 | 서버 | 모델 최대 길이 16,384토큰, GPU 한 장, prefix caching 끔 | 실제 실행 인자, 캐시 크기와 시작 로그의 메모리 내역 |
 
@@ -50,4 +50,4 @@ cargo run --manifest-path llm-accelerator/Cargo.toml
 
 GPU를 빌리기 전에 단가와 예상 사용 시간을 확인한다. 공개 모델과 합성 입력만 사용하고, 실행 후 결과를 보존한 뒤 과금 자원 상태를 확인한다. 토큰, 접속 주소, 인증정보와 가중치 파일은 저장소에 남기지 않는다.
 
-[첫 실험 계획](experiments/01-input-length.md) · [설계](design.md)
+[첫 실험 계획](experiments/01-input-length.md), [설계](design.md)

@@ -1,4 +1,4 @@
-# Git·GitHub 명령어 가이드
+# Git과 GitHub 명령어 가이드
 
 이 프로젝트에서 사용하는 순서: **main 최신화 → 작업 브랜치 생성 → 수정 → 커밋 → 푸시 → main 병합**.
 `git`은 코드 이력을 관리하고, `gh`는 GitHub 로그인과 PR을 관리하는 CLI입니다.
@@ -59,7 +59,7 @@ gh repo view soteria-SW-Engineer/GPU-Stress-Tester --json nameWithOwner,viewerPe
 Git만 다른 자격 증명을 계속 쓰는 경우 `gh auth setup-git --hostname github.com`으로 Git에 gh 인증을 연결할 수 있습니다.
 이 명령은 Git 인증 도우미 설정을 변경하므로 현재 사용하는 인증 방식을 확인한 뒤 실행하세요.
 
-커밋에 기록되는 작성자 이름·이메일은 로그인 계정과 별도입니다. 확인하려면:
+커밋에 기록되는 작성자 이름과 이메일은 로그인 계정과 별도입니다. 다음 명령으로 확인할 수 있습니다.
 
 ```bash
 git config user.name
@@ -115,7 +115,7 @@ git commit -m "docs: Git 및 GitHub 명령어 가이드 추가"
 ```
 
 버튼 구현 파일을 선택했다면 커밋 메시지는 `feat: 테스트 실행 버튼 추가`처럼 실제 변경에 맞춥니다.
-`git add .`는 현재 폴더 아래 새 파일과 변경을 함께 선택하므로, 백업·압축 파일·실험 생성물이 섞이는지 먼저 확인하세요.
+`git add .`는 현재 폴더 아래 새 파일과 변경을 함께 선택하므로, 백업 파일, 압축 파일, 실험 생성물이 섞이는지 먼저 확인하세요.
 `.env`, API 키, 비밀번호가 든 파일은 포함하지 않습니다.
 
 ### 커밋 메시지 규칙
@@ -127,13 +127,13 @@ git commit -m "docs: Git 및 GitHub 명령어 가이드 추가"
 | `feat`     | 새 기능                   | `feat: 테스트 중지 버튼 추가`       |
 | `fix`      | 버그 수정                 | `fix: 요청 수 입력의 앞자리 0 제거` |
 | `refactor` | 동작을 유지하며 구조 개선 | `refactor: 지표 계산 로직 분리`     |
-| `style`    | 코드 공백·포맷 정리       | `style: 코드 포맷 정리`             |
+| `style`    | 코드 공백과 포맷 정리     | `style: 코드 포맷 정리`             |
 | `docs`     | 문서 변경                 | `docs: 온프레미스 실행 안내 수정`   |
 | `test`     | 테스트 변경               | `test: worker 종료 동작 검증 추가`  |
-| `chore`    | 빌드·설정·관리 작업       | `chore: Docker 빌드 설정 정리`      |
+| `chore`    | 빌드, 설정, 관리 작업     | `chore: Docker 빌드 설정 정리`      |
 
 한 커밋에는 관련된 작업을 묶고, `수정`, `작업 완료`처럼 내용이 드러나지 않는 메시지는 피합니다.
-화면 배치나 색상처럼 사용자에게 보이는 동작·디자인 변경은 여기서 말하는 코드 포맷용 `style`과 구분합니다.
+화면 배치나 색상처럼 사용자에게 보이는 동작이나 디자인 변경은 여기서 말하는 코드 포맷용 `style`과 구분합니다.
 
 ## 5. 작업 브랜치 푸시하기
 
@@ -150,7 +150,7 @@ git push -u origin feat/add-buttons
 git push
 ```
 
-Git push는 코드 업로드입니다. Docker Hub 이미지 빌드·업로드나 서버 재배포는 별도입니다.
+Git push는 코드 업로드입니다. 이미지 빌드, Docker Hub 업로드, 서버 재배포는 별도 작업입니다.
 
 ## 6. main에 병합하기
 
@@ -202,14 +202,14 @@ git switch main
 git pull --ff-only origin main
 ```
 
-`gh pr merge --merge`는 실제 GitHub PR을 병합합니다. 저장소 정책이 요구하는 검토·검사를 충족해야 합니다. [PR 병합 공식 문서](https://cli.github.com/manual/gh_pr_merge).
+`gh pr merge --merge`는 실제 GitHub PR을 병합합니다. 저장소 정책에서 요구하는 검토와 검사를 통과해야 합니다. [PR 병합 공식 문서](https://cli.github.com/manual/gh_pr_merge).
 
-## 7. 자주 쓰는 확인·취소 명령
+## 7. 자주 쓰는 확인 및 취소 명령
 
 | 목적                          | 명령                                 |
 | ----------------------------- | ------------------------------------ |
 | 최근 커밋 확인                | `git log --oneline -5`               |
-| 브랜치·원격 연결 확인         | `git branch -vv`                     |
+| 브랜치와 원격 연결 확인       | `git branch -vv`                     |
 | 원격 정보만 갱신              | `git fetch origin`                   |
 | 현재 브랜치 변경 파일 비교    | `git diff --stat origin/main...HEAD` |
 | 선택한 파일의 스테이징만 취소 | `git restore --staged "파일경로"`    |

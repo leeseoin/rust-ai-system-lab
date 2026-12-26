@@ -13,7 +13,7 @@
 | Rust 경험 | 처음 |
 | CUDA 경험 | 처음 |
 
-로컬 Mac은 편집, Git, SSH 접속에 사용한다. NVIDIA GPU가 필요한 컴파일·실행·측정은
+로컬 Mac은 편집, Git, SSH 접속에 사용한다. NVIDIA GPU가 필요한 컴파일, 실행, 측정은
 RunPod Linux 컨테이너에서 수행한다.
 
 ## GPU 선택 기준

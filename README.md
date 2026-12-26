@@ -11,13 +11,13 @@ Rust로 LLM 추론의 병목을 찾고, 직접 만든 가속 모듈이 응답 �
 
 | 진행 순서 | 확인할 질문 | 참고 문서 |
 |---|---|---|
-| NOW · 맥에서 계산 | 8B 모델의 가중치는 몇 바이트이고, 토큰이 늘면 메모리는 얼마나 더 필요할까? | [회차별 로드맵](docs/llm-accelerator/roadmap.md) · [학습 기록](docs/llm-accelerator/study-progress.md) |
-| NEXT · A100에서 측정 | 입력이 길어질 때 첫 응답과 이후 토큰 생성 중 어디가 더 느려질까? | [실행 환경](docs/llm-accelerator/environment.md) · [기준 실험](docs/llm-accelerator/experiments/01-input-length.md) |
-| LATER · 가속 검증 | 같은 결과를 내면서 시간이나 메모리를 줄일 수 있을까? | [연구 설계](docs/llm-accelerator/design.md) · [연구 노트](docs/llm-accelerator/research/README.md) |
+| 맥에서 계산 (NOW) | 8B 모델의 가중치는 몇 바이트이고, 토큰이 늘면 메모리는 얼마나 더 필요할까? | [회차별 로드맵](docs/llm-accelerator/roadmap.md), [학습 기록](docs/llm-accelerator/study-progress.md) |
+| A100에서 측정 (NEXT) | 입력이 길어질 때 첫 응답과 이후 토큰 생성 중 어디가 더 느려질까? | [실행 환경](docs/llm-accelerator/environment.md), [기준 실험](docs/llm-accelerator/experiments/01-input-length.md) |
+| 가속 검증 (LATER) | 같은 결과를 내면서 시간이나 메모리를 줄일 수 있을까? | [연구 설계](docs/llm-accelerator/design.md), [연구 노트](docs/llm-accelerator/research/README.md) |
 
 ## 이전 프로젝트
 
 [벡터 검색](docs/vector-search-engine/study-progress.md)은 기사 세 개를 비교하는 2회차에서 잠시 멈췄다.
 [기술 기사 에이전트](docs/tech-radar-agent/roadmap.md)는 설계만 해 둔 상태다. 둘 다 가속기 실습을 시작하기 전에 마칠 필요가 없다.
 
-[전체 문서 안내](docs/README.md) · [학습 및 작업 원칙](AGENTS.md)
+[전체 문서 안내](docs/README.md), [학습 및 작업 원칙](AGENTS.md)
